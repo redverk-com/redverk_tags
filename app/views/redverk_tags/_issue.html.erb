@@ -1,0 +1,19 @@
+<% editable = issue.attributes_editable? %>
+<% if editable || issue.redverk_tags.any? %>
+  <div class="redverk-tags attribute">
+    <div class="label"><%= l(:label_redverk_tags) %>:</div>
+    <div class="value">
+      <% if editable %>
+        <%= content_tag :span, class: 'redverk-tags-inline', data: redverk_tags_data(issue.project).merge(
+              redverk_tags: nil, update_url: issue_redverk_tags_path(issue),
+              label: l(:label_redverk_tags), text_save: l(:button_save), text_cancel: l(:button_cancel),
+              text_failed: l(:error_redverk_tags_not_saved)) do %>
+          <span class="redverk-tags-list"><%= redverk_tag_links(issue.redverk_tags, issue.project) %></span>
+          <button type="button" class="redverk-tags-edit" hidden><%= l(:button_redverk_tags_edit) %></button>
+        <% end %>
+      <% else %>
+        <%= redverk_tag_links(issue.redverk_tags, issue.project) %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,26 @@
+<% if can[:edit] %>
+  <% on_all = issues.map { |i| i.redverk_tags.to_a }.reduce(:&) %>
+  <% projects = issues.map(&:project).uniq %>
+  <% suggested = redverk_tags_in_use(projects.one? ? projects.first : nil, 12).map(&:first) %>
+  <% tags = (on_all + suggested).uniq.first(12).sort_by(&:name_key) %>
+  <% if tags.any? %>
+    <li class="folder up">
+      <a href="#" class="submenu"><%= l(:label_redverk_tags) %></a>
+      <% if respond_to?(:sprite_icon) %>
+        <span class="icon-only"><%= sprite_icon('angle-right') %></span>
+      <% end %>
+      <ul>
+        <% tags.each do |tag| %>
+          <% selected = on_all.include?(tag) %>
+          <% change = { (selected ? :remove_tag_names : :add_tag_names) => tag.name } %>
+          <li>
+            <%# Not context_menu_link: it disables selected items, and these can be removed. %>
+            <%= link_to selected ? redverk_icon('checked', tag.name) : tag.name,
+                  bulk_update_issues_path(ids: issues.map(&:id), issue: change, back_url: back),
+                  method: :post, class: ('icon icon-checked' if selected) %>
+          </li>
+        <% end %>
+      </ul>
+    </li>
+  <% end %>
+<% end %>

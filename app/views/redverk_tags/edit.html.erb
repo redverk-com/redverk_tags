@@ -1,0 +1,27 @@
+<%= title [l(:label_redverk_tags), redverk_tags_path], @tag.name_was %>
+
+<%= form_for @tag, url: redverk_tag_path(@tag), html: { method: :patch } do |f| %>
+  <%= error_messages_for @tag %>
+  <div class="box tabular">
+    <p>
+      <label for="redverk_tag_name"><%= l(:field_name) %></label>
+      <%= f.text_field :name, maxlength: RedverkTag::MAX_LENGTH, required: true, size: 40 %>
+      <em class="info"><%= l(:text_redverk_tag_rename) %></em>
+    </p>
+    <p role="radiogroup" aria-label="<%= l(:label_redverk_tag_color) %>">
+      <label><%= l(:label_redverk_tag_color) %></label>
+      <% RedverkTag::COLORS.times do |color| %>
+        <label class="redverk-tag-swatch">
+          <%= f.radio_button :color, color, 'aria-label': "#{l(:label_redverk_tag_color)} #{color + 1}" %>
+          <span class="redverk-tag redverk-tag-c<%= color %>" aria-hidden="true">Aa</span>
+        </label>
+      <% end %>
+    </p>
+    <p>
+      <label for="redverk_tag_pinned"><%= l(:label_redverk_tag_pinned) %></label>
+      <%= f.check_box :pinned %>
+      <em class="info"><%= l(:text_redverk_tag_pinned) %></em>
+    </p>
+  </div>
+  <%= submit_tag l(:button_save) %>
+<% end %>

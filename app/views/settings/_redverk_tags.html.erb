@@ -1,0 +1,12 @@
+<p>
+  <label for="settings_only_admins_create"><%= l(:setting_redverk_only_admins_create) %></label>
+  <%= hidden_field_tag 'settings[only_admins_create]', '0', id: nil %>
+  <%= check_box_tag 'settings[only_admins_create]', '1', settings['only_admins_create'].to_s == '1', id: 'settings_only_admins_create' %>
+  <em class="info"><%= l(:text_redverk_only_admins_create) %></em>
+</p>
+<p>
+  <label for="settings_sidebar"><%= l(:setting_redverk_sidebar) %></label>
+  <%= hidden_field_tag 'settings[sidebar]', '0', id: nil %>
+  <%= check_box_tag 'settings[sidebar]', '1', settings['sidebar'].to_s == '1', id: 'settings_sidebar' %>
+</p>
+<p><%= link_to l(:label_redverk_tags_manage), redverk_tags_path %></p>

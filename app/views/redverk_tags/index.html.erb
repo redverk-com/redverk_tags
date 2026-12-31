@@ -1,0 +1,57 @@
+<h2><%= l(:label_redverk_tags) %></h2>
+
+<%= error_messages_for @tag %>
+<%= form_tag redverk_tags_path, class: 'redverk-tags-new' do %>
+  <label for="redverk_tag_name"><%= l(:label_redverk_tag_new) %></label>
+  <%= text_field_tag 'redverk_tag[name]', @tag.name, id: 'redverk_tag_name', maxlength: RedverkTag::MAX_LENGTH, required: true %>
+  <%= submit_tag l(:button_add), name: nil %>
+  <em class="info"><%= l(:text_redverk_tag_new) %></em>
+<% end %>
+
+<% if @tags.any? %>
+  <%= form_tag bulk_redverk_tags_path, id: 'redverk-tags-bulk' do %>
+    <p class="redverk-tags-filter" hidden>
+      <label for="redverk-tags-search"><%= l(:label_redverk_tags_find) %></label>
+      <input type="search" id="redverk-tags-search" autocomplete="off">
+    </p>
+    <table class="list redverk-tags-admin">
+      <thead>
+        <tr>
+          <th class="checkbox"><span class="hidden"><%= l(:label_redverk_tags_select) %></span></th>
+          <th><%= l(:field_name) %></th>
+          <th><%= l(:label_issue_plural) %></th>
+          <th><%= l(:label_redverk_tag_pinned) %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @tags.each do |tag| %>
+          <tr data-name="<%= tag.name_key %>">
+            <td class="checkbox"><%= check_box_tag 'ids[]', tag.id, false, id: "tag_#{tag.id}", 'aria-label': tag.name %></td>
+            <td class="name"><%= link_to tag.name, edit_redverk_tag_path(tag), class: "redverk-tag redverk-tag-c#{tag.color}" %></td>
+            <td><%= @counts.fetch(tag.id, 0) %></td>
+            <td><%= checked_image tag.pinned? %></td>
+            <td class="buttons">
+              <%= link_to redverk_icon('edit', l(:button_edit)), edit_redverk_tag_path(tag), class: 'icon icon-edit' %>
+              <%= link_to redverk_icon('del', l(:button_delete)), redverk_tag_path(tag), method: :delete, class: 'icon icon-del',
+                    data: { confirm: l(:text_redverk_tag_delete, name: tag.name, count: @counts.fetch(tag.id, 0)) } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <p class="redverk-tags-bulk">
+      <label for="into"><%= l(:label_redverk_tags_merge_into) %></label>
+      <%= text_field_tag 'into', nil, maxlength: RedverkTag::MAX_LENGTH, list: 'redverk-tag-names', autocomplete: 'off' %>
+      <%= submit_tag l(:button_redverk_tags_merge), name: 'merge' %>
+      <%= submit_tag l(:button_delete), name: 'delete', data: { confirm: l(:text_are_you_sure) } %>
+    </p>
+    <datalist id="redverk-tag-names">
+      <% @tags.each do |tag| %><option value="<%= tag.name %>"></option><% end %>
+    </datalist>
+  <% end %>
+<% else %>
+  <p class="nodata"><%= l(:text_redverk_tags_none) %></p>
+<% end %>
+
+<% html_title l(:label_redverk_tags) %>

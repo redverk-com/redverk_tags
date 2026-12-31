@@ -1,0 +1,161 @@
+/* Text on every tag color has a contrast of at least 6:1. */
+.redverk-tag, a.redverk-tag:link, a.redverk-tag:visited {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1px 8px;
+  border: 1px solid var(--tag-line, #cdd3da);
+  border-radius: 4px;
+  background: var(--tag-bg, #eef0f3);
+  color: var(--tag-fg, #39424e);
+  font-size: 0.9166em;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a.redverk-tag:hover, a.redverk-tag:active { border-color: var(--tag-fg); color: var(--tag-fg); text-decoration: none; }
+a.redverk-tag:focus-visible { outline: 2px solid var(--tag-fg); outline-offset: 1px; }
+.redverk-tag-c0 { --tag-bg: #d7e8f9; --tag-fg: #0d549c; --tag-line: #a5c7e9; }
+.redverk-tag-c1 { --tag-bg: #daf6ef; --tag-fg: #12644f; --tag-line: #ace2d4; }
+.redverk-tag-c2 { --tag-bg: #e7daf6; --tag-fg: #581c9c; --tag-line: #c5ace2; }
+.redverk-tag-c3 { --tag-bg: #fae7d6; --tag-fg: #884307; --tag-line: #ebc5a3; }
+.redverk-tag-c4 { --tag-bg: #f7d9e3; --tag-fg: #9c1643; --tag-line: #e4aabd; }
+.redverk-tag-c5 { --tag-bg: #e6f4dd; --tag-fg: #376218; --tag-line: #c3ddb0; }
+.redverk-tag-c6 { --tag-bg: #d8f3f8; --tag-fg: #0d6273; --tag-line: #a7dce6; }
+.redverk-tag-c7 { --tag-bg: #fcf4d5; --tag-fg: #6d5803; --tag-line: #eddea1; }
+.redverk-tag-c8 { --tag-bg: #f4ddf2; --tag-fg: #8b2382; --tag-line: #ddb0da; }
+.redverk-tag-c9 { --tag-bg: #f8d9d8; --tag-fg: #a11712; --tag-line: #e6aaa7; }
+.redverk-tag-c10 { --tag-bg: #daddf6; --tag-fg: #1c269c; --tag-line: #acb0e2; }
+.redverk-tag-c11 { --tag-bg: #e5e8eb; --tag-fg: #46566d; --tag-line: #c2c6cc; }
+
+/* Issue list */
+table.list td.redverk_tags { text-align: left; white-space: normal; min-width: 8em; }
+table.list td.redverk_tags .redverk-tag { margin: 1px 0; }
+/* Redmine makes links in selected rows white. */
+table.list tr.context-menu-selection td.redverk_tags a.redverk-tag { color: var(--tag-fg) !important; }
+
+/* Issue page. The row spans both columns of attributes. */
+.redverk-tags.attribute { clear: both; padding-top: 4px; }
+/* Redmine clips long values, which would cut off the suggestions. */
+.issue .redverk-tags.attribute .value { overflow: visible; }
+.redverk-tags-inline { display: block; }
+.redverk-tags-list { margin-right: 4px; }
+.redverk-tags-list:empty { display: none; }
+.redverk-tags-list .redverk-tag { margin-bottom: 2px; }
+button.redverk-tags-edit {
+  padding: 1px 4px;
+  border: 0;
+  background: none;
+  color: #169;
+  font: inherit;
+  cursor: pointer;
+}
+button.redverk-tags-edit:hover { text-decoration: underline; background: none; }
+/* Suggestions would cover the buttons below the field, so they are beside it, or above it
+   where there is no room (wrap-reverse, which also turns flex-end into the top). */
+.redverk-tags-editor { display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 6px; }
+.redverk-tags-editor .redverk-tags-picker { flex: 1 1 0; min-width: 120px; }
+.redverk-tags-actions { display: flex; flex: none; gap: 6px; }
+.redverk-tags-error { flex: 1 0 100%; margin: 0; color: #b0191e; }
+
+/* Picker */
+.redverk-tags-picker { position: relative; display: inline-block; width: 100%; max-width: 560px; vertical-align: middle; }
+.redverk-tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 3px 5px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fff;
+  cursor: text;
+}
+.redverk-tags-box:focus-within { border-color: #5ad; box-shadow: 0 0 0 1px #5ad; }
+.redverk-tags-box .redverk-tag { display: inline-flex; align-items: center; gap: 2px; padding-right: 2px; }
+.redverk-tags-box .redverk-tag button {
+  width: 18px;
+  height: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.redverk-tags-box .redverk-tag button:hover { background: var(--tag-line, #cdd3da); }
+.redverk-tags-box input[type="text"], .redverk-tags-box input[type="text"]:focus {
+  flex: 1 1 90px;
+  width: auto;
+  min-width: 90px;
+  height: 20px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: none;
+}
+ul.redverk-tags-options {
+  position: absolute;
+  z-index: 50;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  margin: 2px 0 0;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 14%);
+  list-style: none;
+  text-align: left;
+}
+ul.redverk-tags-options li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 6px;
+  border-radius: 3px;
+  list-style: none;
+  cursor: pointer;
+}
+ul.redverk-tags-options li[aria-selected="true"] { background: #e4eef8; }
+ul.redverk-tags-options li.redverk-tags-none { color: #666; cursor: default; }
+.redverk-tag-count { color: #666; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+
+/* Sidebar */
+ul.redverk-tags-sidebar { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+ul.redverk-tags-sidebar li { margin: 0; }
+
+/* Administration */
+.redverk-tags-new, .redverk-tags-filter, .redverk-tags-bulk { margin: 12px 0; }
+.redverk-tags-new em.info { display: block; margin-top: 4px; }
+table.redverk-tags-admin tr[hidden] { display: none; }
+table.redverk-tags-admin td.name { text-align: left; }
+.box.tabular label.redverk-tag-swatch {
+  display: inline-flex;
+  float: none;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  margin: 0 10px 6px 0;
+  padding: 0;
+  font-weight: normal;
+}
+.icon-redverk-tag:not(:has(svg)) { background-image: url(../images/tag.svg); }
+
+@media (max-width: 899px) {
+  .redverk-tags-picker { max-width: none; }
+  .redverk-tags-box .redverk-tag button { width: 26px; height: 26px; }
+}

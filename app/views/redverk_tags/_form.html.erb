@@ -1,0 +1,6 @@
+<% if issue.safe_attribute?('tag_names') %>
+  <p class="redverk-tags-form">
+    <label for="issue_tag_names"><%= l(:label_redverk_tags) %></label>
+    <%= redverk_tags_field 'issue[tag_names]', issue.tag_names, project: issue.project, id: 'issue_tag_names' %>
+  </p>
+<% end %>

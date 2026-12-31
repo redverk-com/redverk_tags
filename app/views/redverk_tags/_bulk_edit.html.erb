@@ -1,0 +1,10 @@
+<% project = issues.map(&:project_id).uniq.one? ? issues.first.project : nil %>
+<% given = params[:issue].respond_to?(:[]) ? params[:issue] : {} %>
+<p class="redverk-tags-form">
+  <label for="issue_add_tag_names"><%= l(:label_redverk_tags_add) %></label>
+  <%= redverk_tags_field 'issue[add_tag_names]', given[:add_tag_names], project: project, id: 'issue_add_tag_names' %>
+</p>
+<p class="redverk-tags-form">
+  <label for="issue_remove_tag_names"><%= l(:label_redverk_tags_remove) %></label>
+  <%= redverk_tags_field 'issue[remove_tag_names]', given[:remove_tag_names], project: project, create: false, id: 'issue_remove_tag_names' %>
+</p>

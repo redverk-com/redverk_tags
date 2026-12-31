@@ -1,0 +1,8 @@
+<% if Setting.plugin_redverk_tags['sidebar'].to_s == '1' && (used = redverk_tags_in_use(project)).any? %>
+  <h3><%= l(:label_redverk_tags) %></h3>
+  <ul class="redverk-tags-sidebar">
+    <% used.each do |tag, count| %>
+      <li><%= redverk_tag_chip(tag, project) %> <span class="redverk-tag-count"><%= count %></span></li>
+    <% end %>
+  </ul>
+<% end %>

@@ -1,0 +1,29 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    name: Redmine ${{ matrix.redmine }}, ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        redmine: ['5.1', '6.1', '7.0']
+        db: [sqlite, postgresql, mysql]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the database
+        run: |
+          case "${{ matrix.db }}" in
+            postgresql)
+              docker run -d --name db --network host -e POSTGRES_PASSWORD=pw postgres:16-alpine
+              check="pg_isready -h 127.0.0.1" ;;
+            mysql)
+              docker run -d --name db --network host -e MYSQL_ROOT_PASSWORD=pw mysql:8.4 --mysqlx=OFF
+              check="mysqladmin ping -h 127.0.0.1 -ppw" ;;
+            *) exit 0 ;;
+          esac
+          timeout 90 sh -c "until docker exec db $check; do sleep 2; done"
+      - name: Run the tests
+        run: DB=${{ matrix.db }} test/docker/test.sh ${{ matrix.redmine }}
