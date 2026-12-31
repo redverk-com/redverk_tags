@@ -11,7 +11,7 @@ Fast, colored tags for Redmine issues. Type to add, click to filter.
 - **Private:** nobody is told about tags on issues they can't see.
 - **Also:** history, copying, REST API, and import from other tag plugins. In English, Swedish and German.
 
-Works with Redmine 5.1, 6.1 and 7.0 on SQLite, PostgreSQL and MySQL. No extra gems.
+Works with Redmine 5.1, 6.0, 6.1 and 7.0 on SQLite, PostgreSQL and MySQL. No extra gems.
 
 ## Install
 
