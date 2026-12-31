@@ -8,6 +8,8 @@ Redmine::Plugin.register :redverk_tags do
   author 'Redverk'
   description 'Fast, colored tags for issues: type to add, click to filter.'
   version '1.0.0'
+  url 'https://redverk.com/tags/'
+  author_url 'https://redverk.com/'
   requires_redmine version_or_higher: '5.1.0'
 
   settings partial: 'settings/redverk_tags',
